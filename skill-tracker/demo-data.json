@@ -1,0 +1,11 @@
+{
+  "name": "Python编程",
+  "totalMinutes": 1800,
+  "createdAt": 1730459604000,
+  "lastStudied": 1730456000000,
+  "sessions": [
+    { "date": 1730456000000, "minutes": 120 },
+    { "date": 1730373200000, "minutes": 90 },
+    { "date": 1730286800000, "minutes": 150 }
+  ]
+}

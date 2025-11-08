@@ -1,0 +1,117 @@
+{
+  "name": "skill-tracker",
+  "version": "1.0.0",
+  "description": "技能学习时间追踪工具 - Skill Learning Time Tracker",
+  "main": "electron.js",
+  "homepage": "./",
+  "scripts": {
+    "start": "electron .",
+    "pack": "electron-builder --dir",
+    "dist": "electron-builder",
+    "postinstall": "electron-builder install-app-deps"
+  },
+  "keywords": [
+    "skill",
+    "tracker",
+    "time",
+    "learning",
+    "productivity",
+    "study",
+    "timer"
+  ],
+  "author": {
+    "name": "MiniMax Agent",
+    "email": "skill-tracker@example.com"
+  },
+  "license": "MIT",
+  "devDependencies": {
+    "electron": "^28.0.0",
+    "electron-builder": "^24.6.4"
+  },
+  "build": {
+    "appId": "com.minimax.skill-tracker",
+    "productName": "技能管家",
+    "directories": {
+      "output": "dist"
+    },
+    "files": [
+      "**/*",
+      "!node_modules",
+      "!**/node_modules",
+      "!**/src",
+      "!**/docs",
+      "!**/*.md"
+    ],
+    "mac": {
+      "category": "public.app-category.productivity",
+      "target": [
+        {
+          "target": "dmg",
+          "arch": ["x64", "arm64"]
+        },
+        {
+          "target": "zip",
+          "arch": ["x64", "arm64"]
+        }
+      ],
+      "icon": "icon.icns",
+      "iconSize": 80,
+      "darkModeSupport": true,
+      "hardenedRuntime": true,
+      "gatekeeper-assess": false,
+      "entitlements": "entitlements.mac.plist",
+      "entitlementsInherit": "entitlements.mac.plist",
+      "provisioningProfile": "embedded.provisionprofile"
+    },
+    "dmg": {
+      "title": "技能管家 ${version}",
+      "icon": "icon.icns",
+      "iconSize": 80,
+      "window": {
+        "width": 540,
+        "height": 400
+      },
+      "contents": [
+        {
+          "x": 130,
+          "y": 220,
+          "type": "file"
+        },
+        {
+          "x": 410,
+          "y": 220,
+          "type": "link",
+          "path": "/Applications"
+        }
+      ]
+    },
+    "nsis": {
+      "oneClick": false,
+      "allowToChangeInstallationDirectory": true,
+      "createDesktopShortcut": true,
+      "createStartMenuShortcut": true
+    },
+    "win": {
+      "target": [
+        {
+          "target": "nsis",
+          "arch": ["x64"]
+        }
+      ],
+      "icon": "icon.ico"
+    },
+    "linux": {
+      "target": [
+        {
+          "target": "AppImage",
+          "arch": ["x64"]
+        },
+        {
+          "target": "deb",
+          "arch": ["x64"]
+        }
+      ],
+      "icon": "icon.png"
+    }
+  }
+}

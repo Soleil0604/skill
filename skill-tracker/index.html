@@ -1,0 +1,68 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>技能管家 - 技能学习时间追踪</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+    <div class="app-container">
+        <!-- 主计时器控制面板 -->
+        <div class="timer-panel">
+            <div class="timer-content">
+                <div class="current-skill" id="currentSkill">选择一个技能开始计时</div>
+                <div class="timer-display" id="timerDisplay">00:00:00</div>
+                <div class="timer-controls">
+                    <button class="pause-btn pause" id="pauseBtn" disabled>
+                        <svg class="pause-icon" viewBox="0 0 24 24">
+                            <rect x="6" y="4" width="4" height="16" rx="1"/>
+                            <rect x="14" y="4" width="4" height="16" rx="1"/>
+                        </svg>
+                        暂停
+                    </button>
+                    <button class="stop-btn" id="stopBtn" disabled>
+                        <svg class="stop-icon" viewBox="0 0 24 24">
+                            <rect x="6" y="6" width="12" height="12" rx="2"/>
+                        </svg>
+                        停止计时
+                    </button>
+                </div>
+            </div>
+        </div>
+
+        <!-- 技能列表区域 -->
+        <div class="skills-section">
+            <h2 class="section-title">我的技能</h2>
+            <div class="skills-list" id="skillsList">
+                <!-- 技能列表将在这里动态生成 -->
+            </div>
+
+            <!-- 添加技能输入框 -->
+            <div class="add-skill-section">
+                <input type="text" 
+                       class="skill-input" 
+                       id="skillInput" 
+                       placeholder="输入技能名称，如：Python编程、英语口语..."
+                       maxlength="50">
+                <button class="add-btn" id="addBtn">
+                    <svg class="add-icon" viewBox="0 0 24 24">
+                        <path d="M12 5v14M5 12h14"/>
+                    </svg>
+                    添加技能
+                </button>
+            </div>
+        </div>
+    </div>
+
+    <!-- 成功提示 -->
+    <div class="toast" id="toast">
+        <div class="toast-content" id="toastContent"></div>
+    </div>
+
+    <script src="app.js"></script>
+</body>
+</html>
